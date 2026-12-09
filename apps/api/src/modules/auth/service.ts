@@ -153,8 +153,8 @@ export class AuthService {
     reply.setCookie(this.config.SESSION_COOKIE_NAME, `${organization.id}.${outcome.token}`, {
       path: '/',
       httpOnly: true,
-      secure: this.config.NODE_ENV === 'production',
-      sameSite: 'strict',
+      secure: true,
+      sameSite: 'none',
       maxAge: this.config.SESSION_TTL_HOURS * 60 * 60,
     })
     return outcome.data
